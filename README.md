@@ -32,7 +32,7 @@ dependencies.
 
 ```lua
 {
-  "username/waypoint.nvim",
+  "coldfinity/waypoint.nvim",
   config = function()
     require("waypoint").setup({
       keymap = "<leader>td",
@@ -45,7 +45,7 @@ dependencies.
 
 ```lua
 use {
-  "username/waypoint.nvim",
+  "coldfinity/waypoint.nvim",
   config = function()
     require("waypoint").setup({
       keymap = "<leader>td",
@@ -57,7 +57,7 @@ use {
 ### vim-plug
 
 ```vim
-Plug 'username/waypoint.nvim'
+Plug 'coldfinity/waypoint.nvim'
 ```
 
 Then in your Lua config:
@@ -71,7 +71,7 @@ require("waypoint").setup({
 ### vim packages (built-in)
 
 ```sh
-git clone https://github.com/username/waypoint.nvim \
+git clone https://github.com/coldfinity/waypoint.nvim \
   ~/.local/share/nvim/site/pack/plugins/start/waypoint.nvim
 ```
 
