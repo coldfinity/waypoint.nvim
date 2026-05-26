@@ -68,6 +68,35 @@ require("waypoint").setup({
 })
 ```
 
+### vim.pack (Neovim 0.12+)
+
+Add to your `init.lua`. Neovim will install the plugin on the next restart:
+
+```lua
+vim.pack.add({ 'https://github.com/coldfinity/waypoint.nvim' })
+require("waypoint").setup({
+  keymap = "<leader>td",
+})
+```
+
+Pin to a specific version using a semver constraint or a branch/tag/commit:
+
+```lua
+vim.pack.add({
+  {
+    src     = 'https://github.com/coldfinity/waypoint.nvim',
+    version = vim.version.range('1.0'),  -- latest v1.x tag
+    -- version = 'main',                 -- or track a branch
+  },
+})
+require("waypoint").setup({
+  keymap = "<leader>td",
+})
+```
+
+To update: run `vim.pack.update()`, review the confirmation buffer, then `:w`
+to confirm or `:q` to discard.
+
 ### vim packages (built-in)
 
 ```sh
@@ -91,16 +120,16 @@ require("waypoint").setup({
 require("waypoint").setup({
   width = 70, -- window width
   height = 15, -- minimum window height
-  keymap = "<leader>td,  -- set to false to disable
-  data_dir = vim.fn.stdpath("data") .. "/waypoint", -- where JSON files live
+  keymap   = "<leader>td",                            -- set to false to disable
+  data_dir = vim.fn.stdpath("data") .. "/waypoint",  -- where JSON files live
   keys = {
-    add = "a",
-    toggle = "<CR>",
-    edit = "e",
-    delete = "d",
-    move_up = "K",
+    add       = "a",
+    toggle    = "<CR>",
+    edit      = "e",
+    delete    = "d",
+    move_up   = "K",
     move_down = "J",
-    close = { "q", "<Esc>" },-- accepts a string or a list of strings
+    close     = { "q", "<Esc>" },  -- accepts a string or a list of strings
   },
 })
 ```
