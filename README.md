@@ -1,7 +1,7 @@
 # waypoint.nvim
 
 A lightweight per-project todo list for Neovim. Each directory gets its own
-persistent list stored as JSON in your Neovim data directory — open it, add
+persistent list stored as JSON in your Neovim data directory; open it, add
 tasks, mark them done, reorder them, and close. No servers, no sync, no
 dependencies.
 
@@ -85,23 +85,22 @@ require("waypoint").setup({
 
 ## Configuration
 
-`setup()` is optional — calling `require("waypoint").open()` directly (or
-`:Waypoint`) works with the defaults below.
+`setup()` is optional — calling `require("waypoint").open()` directly (or `:Waypoint`) works with the defaults below.
 
 ```lua
 require("waypoint").setup({
-  width    = 70,                                      -- window width
-  height   = 15,                                      -- minimum window height
-  keymap   = "<leader>td",                            -- set to false to disable
-  data_dir = vim.fn.stdpath("data") .. "/waypoint",  -- where JSON files live
+  width = 70, -- window width
+  height = 15, -- minimum window height
+  keymap = "<leader>td,  -- set to false to disable
+  data_dir = vim.fn.stdpath("data") .. "/waypoint", -- where JSON files live
   keys = {
-    add       = "a",
-    toggle    = "<CR>",
-    edit      = "e",
-    delete    = "d",
-    move_up   = "K",
+    add = "a",
+    toggle = "<CR>",
+    edit = "e",
+    delete = "d",
+    move_up = "K",
     move_down = "J",
-    close     = { "q", "<Esc>" },  -- accepts a string or a list of strings
+    close = { "q", "<Esc>" },-- accepts a string or a list of strings
   },
 })
 ```
